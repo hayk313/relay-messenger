@@ -1,0 +1,17 @@
+# Overrides on top of detekt's default config (buildUponDefaultConfig = true)
+# and the Compose rule set's bundled defaults. Only list what differs.
+
+naming:
+  FunctionNaming:
+    # Composables are PascalCase by convention.
+    ignoreAnnotated: ['Composable']
+
+style:
+  UnusedPrivateFunction:
+    # @Preview functions are private and only used by the IDE.
+    ignoreAnnotated: ['Preview']
+
+Compose:
+  Material2:
+    # The app is Material 3 only; flag accidental androidx.compose.material imports.
+    active: true

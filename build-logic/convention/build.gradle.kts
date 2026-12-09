@@ -22,6 +22,7 @@ dependencies {
     compileOnly(libs.compose.gradle.plugin)
     compileOnly(libs.ksp.gradle.plugin)
     compileOnly(libs.hilt.gradle.plugin)
+    compileOnly(libs.detekt.gradle.plugin)
 }
 
 gradlePlugin {
@@ -45,6 +46,10 @@ gradlePlugin {
         register("jvmLibrary") {
             id = libs.plugins.relay.jvm.library.get().pluginId
             implementationClass = "JvmLibraryConventionPlugin"
+        }
+        register("detekt") {
+            id = libs.plugins.relay.detekt.get().pluginId
+            implementationClass = "DetektConventionPlugin"
         }
         register("hilt") {
             id = libs.plugins.relay.hilt.get().pluginId

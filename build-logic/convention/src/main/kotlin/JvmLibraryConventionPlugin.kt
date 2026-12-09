@@ -11,6 +11,7 @@ import org.gradle.kotlin.dsl.dependencies
 class JvmLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("org.jetbrains.kotlin.jvm")
+        pluginManager.apply("relay.detekt")
         extensions.configure<JavaPluginExtension> {
             sourceCompatibility = javaVersion()
             targetCompatibility = javaVersion()
