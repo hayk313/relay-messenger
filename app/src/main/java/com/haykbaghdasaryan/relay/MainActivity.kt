@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.haykbaghdasaryan.relay.core.designsystem.theme.RelayTheme
-import com.haykbaghdasaryan.relay.feature.chatlist.ChatListScreen
+import com.haykbaghdasaryan.relay.feature.chatlist.ChatListRoute
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             RelayTheme {
-                ChatListScreen()
+                ChatListRoute()
             }
         }
     }

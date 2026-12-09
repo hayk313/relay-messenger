@@ -1,0 +1,5 @@
+<resources>
+    <string name="feature_chatlist_title">Chats</string>
+    <string name="feature_chatlist_empty">No chats yet</string>
+    <string name="feature_chatlist_open_chat_not_implemented">Opening a chat is coming soon</string>
+</resources>

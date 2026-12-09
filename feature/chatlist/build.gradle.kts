@@ -5,3 +5,7 @@ plugins {
 android {
     namespace = "com.haykbaghdasaryan.relay.feature.chatlist"
 }
+
+dependencies {
+    implementation(projects.core.data)
+}

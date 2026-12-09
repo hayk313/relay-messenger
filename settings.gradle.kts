@@ -28,5 +28,6 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "Relay"
 include(":app")
 include(":core:model")
+include(":core:data")
 include(":core:designsystem")
 include(":feature:chatlist")
