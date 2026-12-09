@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+# A newer push to the same branch/PR cancels the run still in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Detekt, unit tests, debug build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Same JDK as gradle/gradle-daemon-jvm.properties, so Gradle doesn't download another one.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      # Caches Gradle dependencies/build outputs and validates the wrapper jar.
+      - uses: gradle/actions/setup-gradle@v6
+
+      # One invocation shares configuration; --continue reports every failing task, not just the first.
+      - name: Run detekt, unit tests and debug build
+        run: ./gradlew detekt test assembleDebug --continue
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            **/build/reports/detekt/
+            **/build/reports/tests/
+          retention-days: 7
